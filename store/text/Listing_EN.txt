@@ -1,0 +1,87 @@
+================================================================
+  Store listing text for Cafe Bazaar and Myket (English)
+  Copy and paste into the developer panel
+================================================================
+
+App name
+---------
+World Sports Championship
+
+Package name
+-------------
+com.hamidyarali.worldsportschampionship
+
+Version
+--------
+1.0.0  (versionCode 10000)
+
+Suggested category
+-------------------
+Games > Sports
+
+Developer
+----------
+Hamid & Hamed Yarali
+
+Short description (about 70 characters)
+-----------------------------------------
+16 sports in one game. Offline, no ads, no internet needed.
+
+Full description
+-----------------
+World Sports Championship: sixteen sports, one game
+
+From basketball and tennis to swimming, diving and skateboarding: build your own athlete, start in local events and work your way up to the world championship. The game is completely offline. It has no ads, no in-app purchases and never needs the internet.
+
+Sixteen sports
+- Basketball, tennis (four surfaces), boxing, golf, badminton and table tennis
+- Athletics with eleven events: sprints, middle distance, 110 m hurdles, jumps and throws
+- Swimming with four strokes, gymnastics with four apparatus and rowing with three boat types
+- Archery and air-rifle shooting, fencing, cycling and weightlifting
+- Diving from the 3 m springboard and the 10 m platform, plus street skateboarding
+
+Game modes
+- Quick match with six difficulty levels, from beginner to legend
+- Career: five tiers from local to world level, three matches per tier
+- Cups: knockout rounds up to the final
+- World games: five random events and a table of countries
+- Daily challenge with double rewards
+- Training mode for every sport
+
+Progress and customisation
+- Create your athlete: name, country, skin tone, hair and shirt
+- Experience, coins and skill upgrades
+- Twenty-two achievements, records and medals
+- Automatic saving and backup codes (move your progress to another phone)
+
+Comfort and accessibility
+- Persian and English with right-to-left layout and Persian digits
+- Left-handed mode (swap the controls) and three graphics quality levels
+- A short how-to for every sport the first time you play it
+- Very small download; runs on Android 7.0 and newer
+
+Privacy
+- It asks for no permissions and collects no data
+- All athletes, names and rivals are fictional; no real brands or leagues are used
+
+Note: the graphics are 2D / pseudo-3D. The store images are taken from the game itself (automatic play).
+
+Made by Hamid & Hamed Yarali
+
+What's new in 1.0.0
+--------------------
+- First release: sixteen sports, career, cups, world games, daily challenge and achievements
+
+Keywords
+---------
+sports, sports game, basketball, tennis, boxing, golf, swimming, diving, athletics, offline game, championship
+
+Note for the store reviewer
+----------------------------
+- Package com.hamidyarali.worldsportschampionship, version 1.0.0, versionCode 10000
+- Signed with a dedicated release key (v1 + v2 + v3 signatures); it is not a debug key
+- The manifest declares no permissions at all; the game never opens a network connection
+- No data is collected or sent; no ads, no in-app purchases
+- All content (code, graphics, audio) is original work by the developers; the Vazirmatn font is under the OFL
+- Quick test: open the app > Quick match > choose Tennis > Play
+- The graphics are 2D / pseudo-3D and are not affiliated with any real game or federation
