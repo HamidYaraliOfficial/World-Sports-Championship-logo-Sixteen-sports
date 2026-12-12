@@ -1,0 +1,23 @@
+{
+  "name": "world-sports-championship",
+  "version": "1.0.0",
+  "private": true,
+  "description": "World Sports Championship - original offline multi-sport game for Android (WebView shell). By Hamid & Hamed Yarali.",
+  "author": "Hamid Yarali & Hamed Yarali",
+  "license": "MIT",
+  "scripts": {
+    "build:web": "node scripts/build-web.mjs",
+    "check:es": "es-check es2017 dist/www/js/game.js dist/www/js/boot.js",
+    "lint:css": "node scripts/lint-css.mjs",
+    "build:apk": "node scripts/build-apk.mjs",
+    "make:keystore": "node scripts/make-keystore.mjs",
+    "test": "python3 tests/run_all.py"
+  },
+  "devDependencies": {
+    "es-check": "^9.0.0",
+    "esbuild": "^0.28.2"
+  },
+  "dependencies": {
+    "vazirmatn": "^33.0.3"
+  }
+}
