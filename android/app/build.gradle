@@ -1,0 +1,61 @@
+// NOT RUN in the authoring environment - see README "Build". The tested route is scripts/build-apk.mjs.
+import groovy.json.JsonSlurper
+
+plugins { id 'com.android.application' }
+
+def pkg = new JsonSlurper().parse(file('../../package.json'))
+def parts = pkg.version.tokenize('.').collect { it.toInteger() }
+def wscVersionCode = parts[0] * 10000 + parts[1] * 100 + parts[2]
+
+// Release signing comes from environment variables (CI) or a keystore.properties file (local). Never a debug key.
+def ksProps = new Properties()
+def ksFile = file(project.findProperty('wscProps') ?: '../../Keystore/keystore.properties')
+if (ksFile.exists()) { ksFile.withInputStream { ksProps.load(it) } }
+def ksPath  = System.getenv('WSC_KEYSTORE_FILE') ?: (ksProps['storeFile'] ? new File(ksFile.parentFile, ksProps['storeFile']).path : null)
+def ksPass  = System.getenv('WSC_KEYSTORE_PASSWORD') ?: ksProps['storePassword']
+def ksAlias = System.getenv('WSC_KEY_ALIAS') ?: ksProps['keyAlias']
+def keyPass = System.getenv('WSC_KEY_PASSWORD') ?: ksProps['keyPassword']
+
+android {
+    namespace 'com.hamidyarali.worldsportschampionship'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.hamidyarali.worldsportschampionship'
+        minSdk 24
+        targetSdk 34
+        versionCode wscVersionCode
+        versionName pkg.version
+    }
+    signingConfigs {
+        release {
+            if (ksPath && ksPass && ksAlias && keyPass) {
+                storeFile file(ksPath); storePassword ksPass; keyAlias ksAlias; keyPassword keyPass
+                enableV1Signing = true; enableV2Signing = true; enableV3Signing = true
+            }
+        }
+    }
+    buildTypes {
+        release {
+            // shrinking is OFF on purpose: MainActivity looks resources up by name (getIdentifier)
+            minifyEnabled false
+            shrinkResources false
+            debuggable false
+            signingConfig signingConfigs.release
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+    lint { abortOnError false }
+}
+
+// Stage dist/www into build/wsc-assets/www so the APK contains assets/www/... exactly like the offline build.
+def stage = tasks.register('stageWebAssets', Copy) {
+    from('../../dist/www'); into(layout.buildDirectory.dir('wsc-assets/www'))
+}
+android.sourceSets.main.assets.srcDirs = [layout.buildDirectory.dir('wsc-assets').get().asFile]
+tasks.configureEach { t -> if (t.name.startsWith('merge') && t.name.endsWith('Assets')) { t.dependsOn(stage) } }
+
+gradle.taskGraph.whenReady { graph ->
+    if (graph.allTasks.any { it.name.contains('Release') } && !(ksPath && ksPass && ksAlias && keyPass)) {
+        throw new GradleException('Release signing is not configured (env WSC_KEYSTORE_* or Keystore/keystore.properties). Refusing to build an unsigned or debug-signed release.')
+    }
+}

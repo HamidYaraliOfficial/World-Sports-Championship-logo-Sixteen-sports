@@ -1,0 +1,10 @@
+// NOT RUN in the authoring environment (Gradle/Maven hosts are blocked there) - the offline build is scripts/build-apk.mjs.
+pluginManagement {
+    repositories { google(); mavenCentral(); gradlePluginPortal() }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories { google(); mavenCentral() }
+}
+rootProject.name = 'WorldSportsChampionship'
+include ':app'
